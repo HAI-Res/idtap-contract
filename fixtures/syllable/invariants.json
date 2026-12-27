@@ -2881,6 +2881,526 @@
         "violations": [],
         "warnings": []
       }
+    },
+    {
+      "name": "english-clusters-ok",
+      "description": "strengths: English allows clusters on both sides of the vowel.",
+      "pieceJson": {
+        "raga": {
+          "name": "Yaman",
+          "fundamental": 246.0,
+          "ratios": [
+            1,
+            1.122462048309373,
+            1.2599210498948732,
+            1.4142135623730951,
+            1.4983070768766815,
+            1.681792830507429,
+            1.8877486253633868
+          ],
+          "tuning": {
+            "sa": 1,
+            "re": {
+              "lowered": 1.0594630943592953,
+              "raised": 1.122462048309373
+            },
+            "ga": {
+              "lowered": 1.189207115002721,
+              "raised": 1.2599210498948732
+            },
+            "ma": {
+              "lowered": 1.3348398541700344,
+              "raised": 1.4142135623730951
+            },
+            "pa": 1.4983070768766815,
+            "dha": {
+              "lowered": 1.5874010519681994,
+              "raised": 1.681792830507429
+            },
+            "ni": {
+              "lowered": 1.7817974362806785,
+              "raised": 1.8877486253633868
+            }
+          }
+        },
+        "phraseGrid": [
+          [
+            {
+              "durTot": 0.5,
+              "durArray": [
+                1.0
+              ],
+              "chikaris": {},
+              "startTime": 0.0,
+              "trajectoryGrid": [
+                [
+                  {
+                    "id": 0,
+                    "pitches": [
+                      {
+                        "swara": 0,
+                        "raised": true,
+                        "oct": 0,
+                        "logOffset": 0.0
+                      }
+                    ],
+                    "durTot": 0.5,
+                    "durArray": [
+                      1.0
+                    ],
+                    "slope": 2.0,
+                    "articulations": {},
+                    "num": 0,
+                    "uniqueId": "v1"
+                  }
+                ]
+              ],
+              "instrumentation": [
+                "Vocal (F)"
+              ],
+              "groupsGrid": [
+                []
+              ],
+              "categorizationGrid": [],
+              "uniqueId": "p",
+              "adHocCategorizationGrid": [],
+              "isSectionStart": false,
+              "syllables": [
+                {
+                  "anchor": {
+                    "traj": "v1",
+                    "t": 0
+                  },
+                  "onset": [
+                    "S",
+                    "T",
+                    "R"
+                  ],
+                  "nucleus": "EH",
+                  "coda": [
+                    "NG",
+                    "K",
+                    "TH",
+                    "S"
+                  ],
+                  "lyric": {
+                    "vowel": "EH",
+                    "source": "pack"
+                  }
+                }
+              ]
+            }
+          ]
+        ],
+        "instrumentation": [
+          "Vocal (F)"
+        ],
+        "durTot": 0.5,
+        "durArrayGrid": [
+          [
+            1.0
+          ]
+        ],
+        "sectionCatGrid": [
+          []
+        ],
+        "meters": [],
+        "title": "Contract Fixture (syllables)",
+        "_id": "fixture000000000000000000",
+        "system": {
+          "phonology": "english"
+        }
+      },
+      "expected": {
+        "violations": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "english-no-tone",
+      "description": "English has no tones; stress is not stored either.",
+      "pieceJson": {
+        "raga": {
+          "name": "Yaman",
+          "fundamental": 246.0,
+          "ratios": [
+            1,
+            1.122462048309373,
+            1.2599210498948732,
+            1.4142135623730951,
+            1.4983070768766815,
+            1.681792830507429,
+            1.8877486253633868
+          ],
+          "tuning": {
+            "sa": 1,
+            "re": {
+              "lowered": 1.0594630943592953,
+              "raised": 1.122462048309373
+            },
+            "ga": {
+              "lowered": 1.189207115002721,
+              "raised": 1.2599210498948732
+            },
+            "ma": {
+              "lowered": 1.3348398541700344,
+              "raised": 1.4142135623730951
+            },
+            "pa": 1.4983070768766815,
+            "dha": {
+              "lowered": 1.5874010519681994,
+              "raised": 1.681792830507429
+            },
+            "ni": {
+              "lowered": 1.7817974362806785,
+              "raised": 1.8877486253633868
+            }
+          }
+        },
+        "phraseGrid": [
+          [
+            {
+              "durTot": 0.5,
+              "durArray": [
+                1.0
+              ],
+              "chikaris": {},
+              "startTime": 0.0,
+              "trajectoryGrid": [
+                [
+                  {
+                    "id": 0,
+                    "pitches": [
+                      {
+                        "swara": 0,
+                        "raised": true,
+                        "oct": 0,
+                        "logOffset": 0.0
+                      }
+                    ],
+                    "durTot": 0.5,
+                    "durArray": [
+                      1.0
+                    ],
+                    "slope": 2.0,
+                    "articulations": {},
+                    "num": 0,
+                    "uniqueId": "v1"
+                  }
+                ]
+              ],
+              "instrumentation": [
+                "Vocal (F)"
+              ],
+              "groupsGrid": [
+                []
+              ],
+              "categorizationGrid": [],
+              "uniqueId": "p",
+              "adHocCategorizationGrid": [],
+              "isSectionStart": false,
+              "syllables": [
+                {
+                  "anchor": {
+                    "traj": "v1",
+                    "t": 0
+                  },
+                  "onset": "S",
+                  "nucleus": "IY",
+                  "tone": "1",
+                  "lyric": {
+                    "vowel": "IY",
+                    "source": "pack"
+                  }
+                }
+              ]
+            }
+          ]
+        ],
+        "instrumentation": [
+          "Vocal (F)"
+        ],
+        "durTot": 0.5,
+        "durArrayGrid": [
+          [
+            1.0
+          ]
+        ],
+        "sectionCatGrid": [
+          []
+        ],
+        "meters": [],
+        "title": "Contract Fixture (syllables)",
+        "_id": "fixture000000000000000000",
+        "system": {
+          "phonology": "english"
+        }
+      },
+      "expected": {
+        "violations": [
+          "tone-not-allowed"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "mandarin-glide-in-onset-ok",
+      "description": "xiang3 (想): the medial i is the glide y at the end of the onset, so the nucleus is the held vowel a.",
+      "pieceJson": {
+        "raga": {
+          "name": "Yaman",
+          "fundamental": 246.0,
+          "ratios": [
+            1,
+            1.122462048309373,
+            1.2599210498948732,
+            1.4142135623730951,
+            1.4983070768766815,
+            1.681792830507429,
+            1.8877486253633868
+          ],
+          "tuning": {
+            "sa": 1,
+            "re": {
+              "lowered": 1.0594630943592953,
+              "raised": 1.122462048309373
+            },
+            "ga": {
+              "lowered": 1.189207115002721,
+              "raised": 1.2599210498948732
+            },
+            "ma": {
+              "lowered": 1.3348398541700344,
+              "raised": 1.4142135623730951
+            },
+            "pa": 1.4983070768766815,
+            "dha": {
+              "lowered": 1.5874010519681994,
+              "raised": 1.681792830507429
+            },
+            "ni": {
+              "lowered": 1.7817974362806785,
+              "raised": 1.8877486253633868
+            }
+          }
+        },
+        "phraseGrid": [
+          [
+            {
+              "durTot": 0.5,
+              "durArray": [
+                1.0
+              ],
+              "chikaris": {},
+              "startTime": 0.0,
+              "trajectoryGrid": [
+                [
+                  {
+                    "id": 0,
+                    "pitches": [
+                      {
+                        "swara": 0,
+                        "raised": true,
+                        "oct": 0,
+                        "logOffset": 0.0
+                      }
+                    ],
+                    "durTot": 0.5,
+                    "durArray": [
+                      1.0
+                    ],
+                    "slope": 2.0,
+                    "articulations": {},
+                    "num": 0,
+                    "uniqueId": "v1"
+                  }
+                ]
+              ],
+              "instrumentation": [
+                "Vocal (F)"
+              ],
+              "groupsGrid": [
+                []
+              ],
+              "categorizationGrid": [],
+              "uniqueId": "p",
+              "adHocCategorizationGrid": [],
+              "isSectionStart": false,
+              "syllables": [
+                {
+                  "anchor": {
+                    "traj": "v1",
+                    "t": 0
+                  },
+                  "onset": [
+                    "x",
+                    "y"
+                  ],
+                  "nucleus": "a",
+                  "coda": "ng",
+                  "tone": "3",
+                  "lyric": {
+                    "vowel": "a",
+                    "source": "pack"
+                  }
+                }
+              ]
+            }
+          ]
+        ],
+        "instrumentation": [
+          "Vocal (F)"
+        ],
+        "durTot": 0.5,
+        "durArrayGrid": [
+          [
+            1.0
+          ]
+        ],
+        "sectionCatGrid": [
+          []
+        ],
+        "meters": [],
+        "title": "Contract Fixture (syllables)",
+        "_id": "fixture000000000000000000",
+        "system": {
+          "phonology": "mandarin"
+        }
+      },
+      "expected": {
+        "violations": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "mandarin-medial-in-nucleus",
+      "description": "The pinyin spelling 'iang' split as ia + ng: ia is not a nucleus (reported for the nucleus and for lyric.vowel).",
+      "pieceJson": {
+        "raga": {
+          "name": "Yaman",
+          "fundamental": 246.0,
+          "ratios": [
+            1,
+            1.122462048309373,
+            1.2599210498948732,
+            1.4142135623730951,
+            1.4983070768766815,
+            1.681792830507429,
+            1.8877486253633868
+          ],
+          "tuning": {
+            "sa": 1,
+            "re": {
+              "lowered": 1.0594630943592953,
+              "raised": 1.122462048309373
+            },
+            "ga": {
+              "lowered": 1.189207115002721,
+              "raised": 1.2599210498948732
+            },
+            "ma": {
+              "lowered": 1.3348398541700344,
+              "raised": 1.4142135623730951
+            },
+            "pa": 1.4983070768766815,
+            "dha": {
+              "lowered": 1.5874010519681994,
+              "raised": 1.681792830507429
+            },
+            "ni": {
+              "lowered": 1.7817974362806785,
+              "raised": 1.8877486253633868
+            }
+          }
+        },
+        "phraseGrid": [
+          [
+            {
+              "durTot": 0.5,
+              "durArray": [
+                1.0
+              ],
+              "chikaris": {},
+              "startTime": 0.0,
+              "trajectoryGrid": [
+                [
+                  {
+                    "id": 0,
+                    "pitches": [
+                      {
+                        "swara": 0,
+                        "raised": true,
+                        "oct": 0,
+                        "logOffset": 0.0
+                      }
+                    ],
+                    "durTot": 0.5,
+                    "durArray": [
+                      1.0
+                    ],
+                    "slope": 2.0,
+                    "articulations": {},
+                    "num": 0,
+                    "uniqueId": "v1"
+                  }
+                ]
+              ],
+              "instrumentation": [
+                "Vocal (F)"
+              ],
+              "groupsGrid": [
+                []
+              ],
+              "categorizationGrid": [],
+              "uniqueId": "p",
+              "adHocCategorizationGrid": [],
+              "isSectionStart": false,
+              "syllables": [
+                {
+                  "anchor": {
+                    "traj": "v1",
+                    "t": 0
+                  },
+                  "onset": "x",
+                  "nucleus": "ia",
+                  "coda": "ng",
+                  "tone": "3",
+                  "lyric": {
+                    "vowel": "ia",
+                    "source": "pack"
+                  }
+                }
+              ]
+            }
+          ]
+        ],
+        "instrumentation": [
+          "Vocal (F)"
+        ],
+        "durTot": 0.5,
+        "durArrayGrid": [
+          [
+            1.0
+          ]
+        ],
+        "sectionCatGrid": [
+          []
+        ],
+        "meters": [],
+        "title": "Contract Fixture (syllables)",
+        "_id": "fixture000000000000000000",
+        "system": {
+          "phonology": "mandarin"
+        }
+      },
+      "expected": {
+        "violations": [
+          "final-unknown",
+          "key-unknown",
+          "key-unknown"
+        ],
+        "warnings": []
+      }
     }
   ]
 }

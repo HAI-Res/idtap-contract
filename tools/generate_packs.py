@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate packs/<id>.json (PROP-9 phoneme packs as data).
 
-Three packs: hindi-urdu (from the tables compiled into idtap-platform
+Five packs: hindi-urdu (from the tables compiled into idtap-platform
 src/ts/model/trajectory.ts, bugs fixed, legacy forms kept for the projection),
 jyutping (LSHK scheme; Yingyao Yu's inventory, cross-checked against
 jyutping.org and Wikipedia), kurmanji (Seba Kayan's overview for IDTAP, from
-Thackston 2006 and Haig & Opengin 2015).
+Thackston 2006 and Haig & Opengin 2015), english (CMUdict ARPAbet), mandarin
+(pinyin, with medial glides in the onset).
 
 Run:  python3 tools/generate_packs.py      (writes packs/*.json)
 The validator checks every pack against schemas/pack.schema.json and checks
@@ -424,6 +425,188 @@ def kurmanji():
     }
 
 
+# --------------------------------------------------------------------------
+# english
+# --------------------------------------------------------------------------
+# key: (ipa, place, manner, voiced)
+ENG_CONSONANTS = [
+    ('P', 'p', 'labial', 'stop', False), ('B', 'b', 'labial', 'stop', True),
+    ('T', 't', 'alveolar', 'stop', False), ('D', 'd', 'alveolar', 'stop', True),
+    ('K', 'k', 'velar', 'stop', False), ('G', 'g', 'velar', 'stop', True),
+    ('CH', 't͡ʃ', 'postalveolar', 'affricate', False), ('JH', 'd͡ʒ', 'postalveolar', 'affricate', True),
+    ('F', 'f', 'labiodental', 'fricative', False), ('V', 'v', 'labiodental', 'fricative', True),
+    ('TH', 'θ', 'dental', 'fricative', False), ('DH', 'ð', 'dental', 'fricative', True),
+    ('S', 's', 'alveolar', 'fricative', False), ('Z', 'z', 'alveolar', 'fricative', True),
+    ('SH', 'ʃ', 'postalveolar', 'fricative', False), ('ZH', 'ʒ', 'postalveolar', 'fricative', True),
+    ('HH', 'h', 'glottal', 'fricative', False),
+    ('M', 'm', 'labial', 'nasal', True), ('N', 'n', 'alveolar', 'nasal', True), ('NG', 'ŋ', 'velar', 'nasal', True),
+    ('L', 'l', 'alveolar', 'lateral', True), ('R', 'ɹ', 'alveolar', 'approximant', True),
+    ('W', 'w', 'labiovelar', 'approximant', True), ('Y', 'j', 'palatal', 'approximant', True),
+]
+# key: (ipa, height, backness, rounded, length, example, diphthong end or None)
+ENG_VOWELS = [
+    ('IY', 'i', 'close', 'front', False, 'long', 'see', None),
+    ('IH', 'ɪ', 'near-close', 'front', False, 'short', 'sit', None),
+    ('EY', 'eɪ', 'close-mid', 'front', False, 'long', 'say', 'ɪ'),
+    ('EH', 'ɛ', 'open-mid', 'front', False, 'short', 'bed', None),
+    ('AE', 'æ', 'near-open', 'front', False, 'short', 'cat', None),
+    ('AA', 'ɑ', 'open', 'back', False, 'long', 'father', None),
+    ('AO', 'ɔ', 'open-mid', 'back', True, 'long', 'law', None),
+    ('OW', 'oʊ', 'close-mid', 'back', True, 'long', 'go', 'ʊ'),
+    ('UH', 'ʊ', 'near-close', 'back', True, 'short', 'book', None),
+    ('UW', 'u', 'close', 'back', True, 'long', 'too', None),
+    ('AH', 'ʌ', 'open-mid', 'back', False, 'short', 'cup', None),
+    ('ER', 'ɝ', 'open-mid', 'central', False, 'long', 'bird', None),
+    ('AY', 'aɪ', 'open', 'front', False, 'long', 'my', 'ɪ'),
+    ('AW', 'aʊ', 'open', 'front', False, 'long', 'now', 'ʊ'),
+    ('OY', 'ɔɪ', 'open-mid', 'back', True, 'long', 'boy', 'ɪ'),
+]
+
+
+def english():
+    cons = {k: {"ipa": ipa, "place": pl, "manner": mn, "voiced": v, "aspirated": False, "display": {"Latn": k}}
+            for k, ipa, pl, mn, v in ENG_CONSONANTS}
+    for k in "PTK":
+        cons[k]["variants"] = [{"ipa": cons[k]["ipa"] + "ʰ", "context": "at the start of a stressed syllable, not after S"}]
+    vows = {}
+    for key, ipa, h, b, r, ln, ex, end in ENG_VOWELS:
+        vows[key] = {"ipa": ipa, "height": h, "backness": b, "rounded": r, "length": ln,
+                     "display": {"Latn": key}, "example": ex}
+        if end:
+            vows[key]["note"] = f"Diphthong: the axes give its start; it ends near [{end}]."
+    vows["AH"]["variants"] = [{"ipa": "ə", "context": "unstressed (CMUdict AH0)", "example": "about"}]
+    vows["ER"]["variants"] = [{"ipa": "ɚ", "context": "unstressed (CMUdict ER0)", "example": "letter"}]
+    return {
+        "id": "english",
+        "name": "English (General American)",
+        "packVersion": "0.1.0",
+        "status": "draft: pending review",
+        "keyScheme": "The 39 ARPAbet symbols of the CMU Pronouncing Dictionary, upper case, without the stress digit.",
+        "scripts": ["Latn"],
+        "sources": [
+            "CMU Pronouncing Dictionary phoneme set (39 symbols); also the label set of GTSinger's English recordings",
+            "https://en.wikipedia.org/wiki/ARPABET (ARPAbet to IPA), read 2026-12-26",
+        ],
+        "notes": [
+            "Syllable = onset (zero or more consonants) + vowel + coda (zero or more consonants). Clusters are arrays of keys on the syllable: 'strengths' is [S T R] EH [NG K TH S].",
+            "Stress is not stored: PROP-8 has no stress field. AH and ER cover both the stressed vowel and schwa, as in CMUdict.",
+            "ER is always a nucleus. R after another vowel is a coda (AA + R in 'heart').",
+            "The spelling goes in `orthography`; tools/phones_to_syllables.py splits a word's phones into syllables.",
+            "No `legacy` blocks: a non-Hindi piece projects nothing into the pre-0.3.0 per-trajectory fields.",
+        ],
+        "unverified": [
+            "vowels.AO / AA: many American speakers merge them; the pack keeps CMUdict's distinction",
+            "Syllabic L, M, N ('little', 'button') are written AH + consonant, as in CMUdict; whether singers need a syllabic consonant is open",
+        ],
+        "flags": {"syllabicNasals": False, "onsetClusters": True, "codaClusters": True,
+                  "tones": False, "nucleusOptional": False, "legacyExact": False},
+        "consonants": cons,
+        "codas": "consonants",
+        "vowels": vows,
+    }
+
+
+# --------------------------------------------------------------------------
+# mandarin
+# --------------------------------------------------------------------------
+# key: (ipa, place, manner, voiced, aspirated, note)
+MAN_ONSETS = [
+    ('b', 'p', 'labial', 'stop', False, False, None), ('p', 'pʰ', 'labial', 'stop', False, True, None),
+    ('m', 'm', 'labial', 'nasal', True, False, None), ('f', 'f', 'labiodental', 'fricative', False, False, None),
+    ('d', 't', 'alveolar', 'stop', False, False, None), ('t', 'tʰ', 'alveolar', 'stop', False, True, None),
+    ('n', 'n', 'alveolar', 'nasal', True, False, None), ('l', 'l', 'alveolar', 'lateral', True, False, None),
+    ('g', 'k', 'velar', 'stop', False, False, None), ('k', 'kʰ', 'velar', 'stop', False, True, None),
+    ('h', 'x', 'velar', 'fricative', False, False, None),
+    ('j', 't͡ɕ', 'palatal', 'affricate', False, False, "Alveolo-palatal."),
+    ('q', 't͡ɕʰ', 'palatal', 'affricate', False, True, "Alveolo-palatal."),
+    ('x', 'ɕ', 'palatal', 'fricative', False, False, "Alveolo-palatal."),
+    ('zh', 'ʈ͡ʂ', 'retroflex', 'affricate', False, False, None), ('ch', 'ʈ͡ʂʰ', 'retroflex', 'affricate', False, True, None),
+    ('sh', 'ʂ', 'retroflex', 'fricative', False, False, None), ('r', 'ɻ', 'retroflex', 'approximant', True, False, None),
+    ('z', 't͡s', 'alveolar', 'affricate', False, False, None), ('c', 't͡sʰ', 'alveolar', 'affricate', False, True, None),
+    ('s', 's', 'alveolar', 'fricative', False, False, None),
+    ('y', 'j', 'palatal', 'approximant', True, False, "Glide: the medial i of ia, ie, iao, iu, ian, iang, iong."),
+    ('w', 'w', 'labiovelar', 'approximant', True, False, "Glide: the medial u of ua, uo, uai, ui, uan, un, uang."),
+    ('yu', 'ɥ', 'palatal', 'approximant', True, False, "Glide: the medial ü of üe, üan. Lips rounded."),
+]
+# key: (ipa, place, manner)
+MAN_CODAS = [('i', 'i̯', 'palatal', 'approximant'), ('u', 'u̯', 'labiovelar', 'approximant'),
+             ('n', 'n', 'alveolar', 'nasal'), ('ng', 'ŋ', 'velar', 'nasal'), ('r', 'ɻ', 'retroflex', 'approximant')]
+# key: (ipa, height, backness, rounded)
+MAN_NUCLEI = [('a', 'a', 'open', 'central', False), ('o', 'o', 'close-mid', 'back', True),
+              ('e', 'ɤ', 'close-mid', 'back', False), ('ê', 'ɛ', 'open-mid', 'front', False),
+              ('i', 'i', 'close', 'front', False), ('u', 'u', 'close', 'back', True), ('ü', 'y', 'close', 'front', True)]
+MAN_FINALS = [
+    ('a', None, 'a'), ('o', None, 'o'), ('e', None, 'ɤ'), ('ê', None, 'ɛ'), ('i', None, 'i'), ('u', None, 'u'), ('ü', None, 'y'),
+    ('a', 'i', 'ai̯'), ('e', 'i', 'ei̯'), ('a', 'u', 'au̯'), ('o', 'u', 'ou̯'),
+    ('a', 'n', 'an'), ('e', 'n', 'ən'), ('ê', 'n', 'ɛn'), ('i', 'n', 'in'), ('ü', 'n', 'yn'),
+    ('a', 'ng', 'aŋ'), ('e', 'ng', 'əŋ'), ('i', 'ng', 'iŋ'), ('o', 'ng', 'ʊŋ'), ('e', 'r', 'ɚ'),
+]
+MAN_FINAL_NOTES = {"ê": "In pinyin ie and üe (y + ê, yu + ê).", "ên": "The rime of pinyin ian and üan (y + ên, yu + ên).",
+                   "au": "Spelled ao in pinyin.", "o": "After b, p, m, f a short w-glide is heard; it is not stored.",
+                   "er": "The syllable er. The -r suffix on other finals (huar) is not listed yet."}
+
+
+def mandarin():
+    onsets = {}
+    for key, ipa, pl, mn, v, asp, note in MAN_ONSETS:
+        onsets[key] = {"ipa": ipa, "place": pl, "manner": mn, "voiced": v, "aspirated": asp, "display": {"Latn": key}}
+        if note:
+            onsets[key]["note"] = note
+    codas = {k: {"ipa": ipa, "place": pl, "manner": mn, "voiced": True, "aspirated": False, "display": {"Latn": k}}
+             for k, ipa, pl, mn in MAN_CODAS}
+    nuclei = {k: {"ipa": ipa, "height": h, "backness": b, "rounded": r, "length": "long", "display": {"Latn": k}}
+              for k, ipa, h, b, r in MAN_NUCLEI}
+    nuclei["i"]["variants"] = [
+        {"ipa": "ɹ̩", "context": "after z, c, s", "example": "sì 四"},
+        {"ipa": "ɻ̩", "context": "after zh, ch, sh, r", "example": "shì 是"}]
+    finals = {}
+    for nuc, coda, ipa in MAN_FINALS:
+        key = nuc + (coda or "")
+        finals[key] = {"nucleus": nuc, "coda": coda, "ipa": ipa}
+        if key in MAN_FINAL_NOTES:
+            finals[key]["note"] = MAN_FINAL_NOTES[key]
+    return {
+        "id": "mandarin",
+        "name": "Mandarin (Pinyin)",
+        "packVersion": "0.1.0",
+        "status": "draft: pending review by a Mandarin speaker",
+        "keyScheme": "Hanyu Pinyin letters, with the glides written out: a medial i, u or ü is y, w or yu at the end of the onset. xiang is onset [x, y], nucleus a, coda ng; the full pinyin goes in `romanization`.",
+        "scripts": ["Latn", "Hans", "Hant"],
+        "sources": [
+            "https://en.wikipedia.org/wiki/Standard_Chinese_phonology (syllable chart, tone table after Chao 1968), read 2026-12-26",
+            "https://en.wikipedia.org/wiki/Pinyin, read 2026-12-26",
+            "GTSinger's Mandarin label set (21 initials, 35 finals): every one maps to a syllable here and back",
+        ],
+        "notes": [
+            "The glide is in the onset so that `nucleus` is the vowel a singer holds: a in xiang, not ia. A glide alone or after one initial is allowed (y in yang; j + y in jiang).",
+            "Pinyin y- and w- before i, u, ü are spelling only: yi, wu, yu have no onset. y-, w- and yu- elsewhere are the glides.",
+            "Pinyin's shortened spellings are undone: iu = y + ou, ui = w + ei, un = w + en, and ün after j, q, x, y is written un in pinyin.",
+            "The format does not check which onsets go with which finals (no *bong).",
+            "No `legacy` blocks: a non-Hindi piece projects nothing into the pre-0.3.0 per-trajectory fields.",
+        ],
+        "unverified": [
+            "Medials as onset glides rather than part of the nucleus: a design choice, to confirm",
+            "finals: IPA is broad and has not been checked by a speaker",
+            "Suffixed -r (erhua) finals other than er are not included",
+            "tones.5: the neutral tone has no fixed pitch; its chao value is a placeholder",
+        ],
+        "flags": {"syllabicNasals": False, "onsetClusters": True, "codaClusters": False,
+                  "tones": True, "nucleusOptional": False, "legacyExact": False},
+        "consonants": onsets,
+        "codas": codas,
+        "vowels": nuclei,
+        "finals": finals,
+        "tones": {
+            "1": {"chao": "55", "name": "high level"},
+            "2": {"chao": "35", "name": "rising"},
+            "3": {"chao": "214", "chaoAlt": "21", "name": "low dipping"},
+            "4": {"chao": "51", "name": "falling"},
+            "5": {"chao": "3", "name": "neutral"},
+        },
+        "toneNotes": "Tone 3 is 21 before another syllable (chaoAlt) and 214 only at the end of a phrase. The neutral tone takes its pitch from the tone before it. Store the dictionary tone, not the changed one. Tone is a label only.",
+    }
+
+
 def nfc_keys(pack):
     """Pack keys are NFC (2026-11-13): Kurmanji's underlined k and t have
     precomposed forms (U+1E35, U+1E6F); p, c-cedilla and x keep U+0331."""
@@ -451,7 +634,7 @@ def add_hints(pack):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for pack in (add_hints(nfc_keys(p())) for p in (hindi_urdu, jyutping, kurmanji)):
+    for pack in (add_hints(nfc_keys(p())) for p in (hindi_urdu, jyutping, kurmanji, english, mandarin)):
         path = os.path.join(OUT, pack["id"] + ".json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(pack, f, ensure_ascii=False, indent=2)

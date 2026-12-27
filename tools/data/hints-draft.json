@@ -1,5 +1,5 @@
 {
-  "$comment": "Drafted English sound-alike hints for the syllable picker (IDTAP contract 0.3.x). Every entry is proposed and unverified: none comes from a source. hindi-urdu: Jon or a Hindustani reviewer to check (the legacy engTrans field is a transliteration, not a hint). jyutping: Yingyao Yu to review. kurmanji: Seba Kayan to review. Keys are byte-identical to the pack keys (kurmanji ḵ and ṯ are stored decomposed in the pack, so they are here too; compare in NFC). Example characters/words are also drafted, except where noted. Copied into idtap-contract 2026-11-13 from syllable-ui-design/hints-draft.json; keys NFC-normalized. Every hint is a draft (status 'proposed') until a speaker reviews it.",
+  "$comment": "Drafted English sound-alike hints for the syllable picker (IDTAP contract 0.3.x). Every entry is proposed and unverified: none comes from a source. hindi-urdu: Jon or a Hindustani reviewer to check (the legacy engTrans field is a transliteration, not a hint). jyutping: Yingyao Yu to review. kurmanji: Seba Kayan to review. Keys are byte-identical to the pack keys (kurmanji ḵ and ṯ are stored decomposed in the pack, so they are here too; compare in NFC). Example characters/words are also drafted, except where noted. Copied into idtap-contract 2026-11-13 from syllable-ui-design/hints-draft.json; keys NFC-normalized. Every hint is a draft (status 'proposed') until a speaker reviews it. english and mandarin added 2026-12-26, also drafts; mandarin needs a speaker to review it.",
   "generated": "2026-11-13",
   "source": "/Users/jon/Documents/2026/MIT/projects/idtap/syllable-ui-design/src/syllable-entry-v2.src.html (HINTS)",
   "packs": {
@@ -773,6 +773,508 @@
         }
       },
       "$note": "Codas use the consonant keys. The vowel entries carry no example here because the pack already has its own vowel example field. The example for rr (pirr) is from the pack note."
+    },
+    "english": {
+      "reviewer": "open",
+      "consonants": {
+        "P": {
+          "status": "proposed",
+          "en": "p in pin"
+        },
+        "B": {
+          "status": "proposed",
+          "en": "b in bat"
+        },
+        "T": {
+          "status": "proposed",
+          "en": "t in top"
+        },
+        "D": {
+          "status": "proposed",
+          "en": "d in dog"
+        },
+        "K": {
+          "status": "proposed",
+          "en": "k in kin"
+        },
+        "G": {
+          "status": "proposed",
+          "en": "g in go"
+        },
+        "CH": {
+          "status": "proposed",
+          "en": "ch in church"
+        },
+        "JH": {
+          "status": "proposed",
+          "en": "j in jam"
+        },
+        "F": {
+          "status": "proposed",
+          "en": "f in fan"
+        },
+        "V": {
+          "status": "proposed",
+          "en": "v in van"
+        },
+        "TH": {
+          "status": "proposed",
+          "en": "th in thin"
+        },
+        "DH": {
+          "status": "proposed",
+          "en": "th in this"
+        },
+        "S": {
+          "status": "proposed",
+          "en": "s in see"
+        },
+        "Z": {
+          "status": "proposed",
+          "en": "z in zoo"
+        },
+        "SH": {
+          "status": "proposed",
+          "en": "sh in she"
+        },
+        "ZH": {
+          "status": "proposed",
+          "en": "s in measure"
+        },
+        "HH": {
+          "status": "proposed",
+          "en": "h in hat"
+        },
+        "M": {
+          "status": "proposed",
+          "en": "m in man"
+        },
+        "N": {
+          "status": "proposed",
+          "en": "n in no"
+        },
+        "NG": {
+          "status": "proposed",
+          "en": "ng in sing"
+        },
+        "L": {
+          "status": "proposed",
+          "en": "l in let"
+        },
+        "R": {
+          "status": "proposed",
+          "en": "r in red"
+        },
+        "W": {
+          "status": "proposed",
+          "en": "w in we"
+        },
+        "Y": {
+          "status": "proposed",
+          "en": "y in yes"
+        }
+      },
+      "vowels": {
+        "IY": {
+          "status": "proposed",
+          "en": "ee in see"
+        },
+        "IH": {
+          "status": "proposed",
+          "en": "i in sit"
+        },
+        "EY": {
+          "status": "proposed",
+          "en": "ay in say"
+        },
+        "EH": {
+          "status": "proposed",
+          "en": "e in bed"
+        },
+        "AE": {
+          "status": "proposed",
+          "en": "a in cat"
+        },
+        "AA": {
+          "status": "proposed",
+          "en": "a in father"
+        },
+        "AO": {
+          "status": "proposed",
+          "en": "aw in law"
+        },
+        "OW": {
+          "status": "proposed",
+          "en": "o in go"
+        },
+        "UH": {
+          "status": "proposed",
+          "en": "oo in book"
+        },
+        "UW": {
+          "status": "proposed",
+          "en": "oo in too"
+        },
+        "AH": {
+          "status": "proposed",
+          "en": "u in cup, a in about"
+        },
+        "ER": {
+          "status": "proposed",
+          "en": "ir in bird, er in letter"
+        },
+        "AY": {
+          "status": "proposed",
+          "en": "y in my"
+        },
+        "AW": {
+          "status": "proposed",
+          "en": "ow in now"
+        },
+        "OY": {
+          "status": "proposed",
+          "en": "oy in boy"
+        }
+      }
+    },
+    "mandarin": {
+      "reviewer": "open: a Mandarin speaker",
+      "consonants": {
+        "b": {
+          "status": "proposed",
+          "en": "p in spin: no puff, not a full b",
+          "example": {
+            "text": "爸",
+            "romanization": "bà"
+          }
+        },
+        "p": {
+          "status": "proposed",
+          "en": "p in pin, with a puff",
+          "example": {
+            "text": "怕",
+            "romanization": "pà"
+          }
+        },
+        "m": {
+          "status": "proposed",
+          "en": "m in man",
+          "example": {
+            "text": "妈",
+            "romanization": "mā"
+          }
+        },
+        "f": {
+          "status": "proposed",
+          "en": "f in fan",
+          "example": {
+            "text": "发",
+            "romanization": "fā"
+          }
+        },
+        "d": {
+          "status": "proposed",
+          "en": "t in stop: no puff, not a full d",
+          "example": {
+            "text": "大",
+            "romanization": "dà"
+          }
+        },
+        "t": {
+          "status": "proposed",
+          "en": "t in top, with a puff",
+          "example": {
+            "text": "他",
+            "romanization": "tā"
+          }
+        },
+        "n": {
+          "status": "proposed",
+          "en": "n in no",
+          "example": {
+            "text": "那",
+            "romanization": "nà"
+          }
+        },
+        "l": {
+          "status": "proposed",
+          "en": "l in let",
+          "example": {
+            "text": "拉",
+            "romanization": "lā"
+          }
+        },
+        "g": {
+          "status": "proposed",
+          "en": "k in skin: no puff, not a full g",
+          "example": {
+            "text": "歌",
+            "romanization": "gē"
+          }
+        },
+        "k": {
+          "status": "proposed",
+          "en": "k in kin, with a puff",
+          "example": {
+            "text": "课",
+            "romanization": "kè"
+          }
+        },
+        "h": {
+          "status": "proposed",
+          "en": "h in hat, rougher, like ch in Scottish loch",
+          "example": {
+            "text": "和",
+            "romanization": "hé"
+          }
+        },
+        "j": {
+          "status": "proposed",
+          "en": "j in jeep, tongue behind the lower teeth, no puff",
+          "example": {
+            "text": "鸡",
+            "romanization": "jī"
+          }
+        },
+        "q": {
+          "status": "proposed",
+          "en": "ch in cheap, tongue behind the lower teeth, with a puff",
+          "example": {
+            "text": "七",
+            "romanization": "qī"
+          }
+        },
+        "x": {
+          "status": "proposed",
+          "en": "sh in sheep, tongue behind the lower teeth",
+          "example": {
+            "text": "西",
+            "romanization": "xī"
+          }
+        },
+        "zh": {
+          "status": "proposed",
+          "en": "j in jar, tongue tip curled back, no puff",
+          "example": {
+            "text": "知",
+            "romanization": "zhī"
+          }
+        },
+        "ch": {
+          "status": "proposed",
+          "en": "ch in char, tongue tip curled back, with a puff",
+          "example": {
+            "text": "吃",
+            "romanization": "chī"
+          }
+        },
+        "sh": {
+          "status": "proposed",
+          "en": "sh in shirt, tongue tip curled back",
+          "example": {
+            "text": "是",
+            "romanization": "shì"
+          }
+        },
+        "r": {
+          "status": "proposed",
+          "en": "r in red, with a little of the s in measure",
+          "example": {
+            "text": "人",
+            "romanization": "rén"
+          }
+        },
+        "z": {
+          "status": "proposed",
+          "en": "ds in kids: no puff",
+          "example": {
+            "text": "字",
+            "romanization": "zì"
+          }
+        },
+        "c": {
+          "status": "proposed",
+          "en": "ts in cats, with a puff",
+          "example": {
+            "text": "词",
+            "romanization": "cí"
+          }
+        },
+        "s": {
+          "status": "proposed",
+          "en": "s in see",
+          "example": {
+            "text": "四",
+            "romanization": "sì"
+          }
+        },
+        "y": {
+          "status": "proposed",
+          "en": "y in yes",
+          "example": {
+            "text": "牙",
+            "romanization": "yá"
+          }
+        },
+        "w": {
+          "status": "proposed",
+          "en": "w in we",
+          "example": {
+            "text": "我",
+            "romanization": "wǒ"
+          }
+        },
+        "yu": {
+          "status": "proposed",
+          "en": "y in yes with rounded lips",
+          "example": {
+            "text": "月",
+            "romanization": "yuè"
+          }
+        }
+      },
+      "codas": {
+        "i": {
+          "status": "proposed",
+          "en": "y at the end of say",
+          "example": {
+            "text": "爱",
+            "romanization": "ài"
+          }
+        },
+        "u": {
+          "status": "proposed",
+          "en": "w at the end of now",
+          "example": {
+            "text": "好",
+            "romanization": "hǎo"
+          }
+        },
+        "n": {
+          "status": "proposed",
+          "en": "n in sun",
+          "example": {
+            "text": "安",
+            "romanization": "ān"
+          }
+        },
+        "ng": {
+          "status": "proposed",
+          "en": "ng in sing",
+          "example": {
+            "text": "忙",
+            "romanization": "máng"
+          }
+        },
+        "r": {
+          "status": "proposed",
+          "en": "r in American car",
+          "example": {
+            "text": "二",
+            "romanization": "èr"
+          }
+        }
+      },
+      "vowels": {
+        "a": {
+          "status": "proposed",
+          "en": "a in father",
+          "example": {
+            "text": "妈",
+            "romanization": "mā"
+          }
+        },
+        "o": {
+          "status": "proposed",
+          "en": "aw in law, lips rounded",
+          "example": {
+            "text": "我",
+            "romanization": "wǒ"
+          }
+        },
+        "e": {
+          "status": "proposed",
+          "en": "u in cup, further back; a in about before n and ng",
+          "example": {
+            "text": "和",
+            "romanization": "hé"
+          }
+        },
+        "ê": {
+          "status": "proposed",
+          "en": "e in yes",
+          "example": {
+            "text": "月",
+            "romanization": "yuè"
+          }
+        },
+        "i": {
+          "status": "proposed",
+          "en": "ee in see; a buzzed r or z sound after zh, ch, sh, r, z, c, s",
+          "example": {
+            "text": "你",
+            "romanization": "nǐ"
+          }
+        },
+        "u": {
+          "status": "proposed",
+          "en": "oo in too",
+          "example": {
+            "text": "路",
+            "romanization": "lù"
+          }
+        },
+        "ü": {
+          "status": "proposed",
+          "en": "ee in see with rounded lips",
+          "example": {
+            "text": "女",
+            "romanization": "nǚ"
+          }
+        }
+      },
+      "tones": {
+        "1": {
+          "status": "proposed",
+          "en": "high and steady",
+          "example": {
+            "text": "妈",
+            "romanization": "mā"
+          }
+        },
+        "2": {
+          "status": "proposed",
+          "en": "rising, as in asking \"what?\"",
+          "example": {
+            "text": "麻",
+            "romanization": "má"
+          }
+        },
+        "3": {
+          "status": "proposed",
+          "en": "low, dipping",
+          "example": {
+            "text": "马",
+            "romanization": "mǎ"
+          }
+        },
+        "4": {
+          "status": "proposed",
+          "en": "falling sharply",
+          "example": {
+            "text": "骂",
+            "romanization": "mà"
+          }
+        },
+        "5": {
+          "status": "proposed",
+          "en": "light and short",
+          "example": {
+            "text": "吗",
+            "romanization": "ma"
+          }
+        }
+      }
     }
   }
 }

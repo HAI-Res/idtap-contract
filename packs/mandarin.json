@@ -1,0 +1,886 @@
+{
+  "id": "mandarin",
+  "name": "Mandarin (Pinyin)",
+  "packVersion": "0.1.0",
+  "status": "draft: pending review by a Mandarin speaker",
+  "keyScheme": "Hanyu Pinyin letters, with the glides written out: a medial i, u or ü is y, w or yu at the end of the onset. xiang is onset [x, y], nucleus a, coda ng; the full pinyin goes in `romanization`.",
+  "scripts": [
+    "Latn",
+    "Hans",
+    "Hant"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Standard_Chinese_phonology (syllable chart, tone table after Chao 1968), read 2026-12-26",
+    "https://en.wikipedia.org/wiki/Pinyin, read 2026-12-26",
+    "GTSinger's Mandarin label set (21 initials, 35 finals): every one maps to a syllable here and back"
+  ],
+  "notes": [
+    "The glide is in the onset so that `nucleus` is the vowel a singer holds: a in xiang, not ia. A glide alone or after one initial is allowed (y in yang; j + y in jiang).",
+    "Pinyin y- and w- before i, u, ü are spelling only: yi, wu, yu have no onset. y-, w- and yu- elsewhere are the glides.",
+    "Pinyin's shortened spellings are undone: iu = y + ou, ui = w + ei, un = w + en, and ün after j, q, x, y is written un in pinyin.",
+    "The format does not check which onsets go with which finals (no *bong).",
+    "No `legacy` blocks: a non-Hindi piece projects nothing into the pre-0.3.0 per-trajectory fields."
+  ],
+  "unverified": [
+    "Medials as onset glides rather than part of the nucleus: a design choice, to confirm",
+    "finals: IPA is broad and has not been checked by a speaker",
+    "Suffixed -r (erhua) finals other than er are not included",
+    "tones.5: the neutral tone has no fixed pitch; its chao value is a placeholder"
+  ],
+  "flags": {
+    "syllabicNasals": false,
+    "onsetClusters": true,
+    "codaClusters": false,
+    "tones": true,
+    "nucleusOptional": false,
+    "legacyExact": false
+  },
+  "consonants": {
+    "b": {
+      "ipa": "p",
+      "place": "labial",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "b"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "p in spin: no puff, not a full b",
+        "example": {
+          "text": "爸",
+          "romanization": "bà"
+        }
+      }
+    },
+    "p": {
+      "ipa": "pʰ",
+      "place": "labial",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "p"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "p in pin, with a puff",
+        "example": {
+          "text": "怕",
+          "romanization": "pà"
+        }
+      }
+    },
+    "m": {
+      "ipa": "m",
+      "place": "labial",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "m"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "m in man",
+        "example": {
+          "text": "妈",
+          "romanization": "mā"
+        }
+      }
+    },
+    "f": {
+      "ipa": "f",
+      "place": "labiodental",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "f"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "f in fan",
+        "example": {
+          "text": "发",
+          "romanization": "fā"
+        }
+      }
+    },
+    "d": {
+      "ipa": "t",
+      "place": "alveolar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "d"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "t in stop: no puff, not a full d",
+        "example": {
+          "text": "大",
+          "romanization": "dà"
+        }
+      }
+    },
+    "t": {
+      "ipa": "tʰ",
+      "place": "alveolar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "t"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "t in top, with a puff",
+        "example": {
+          "text": "他",
+          "romanization": "tā"
+        }
+      }
+    },
+    "n": {
+      "ipa": "n",
+      "place": "alveolar",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "n"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "n in no",
+        "example": {
+          "text": "那",
+          "romanization": "nà"
+        }
+      }
+    },
+    "l": {
+      "ipa": "l",
+      "place": "alveolar",
+      "manner": "lateral",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "l"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "l in let",
+        "example": {
+          "text": "拉",
+          "romanization": "lā"
+        }
+      }
+    },
+    "g": {
+      "ipa": "k",
+      "place": "velar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "g"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "k in skin: no puff, not a full g",
+        "example": {
+          "text": "歌",
+          "romanization": "gē"
+        }
+      }
+    },
+    "k": {
+      "ipa": "kʰ",
+      "place": "velar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "k"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "k in kin, with a puff",
+        "example": {
+          "text": "课",
+          "romanization": "kè"
+        }
+      }
+    },
+    "h": {
+      "ipa": "x",
+      "place": "velar",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "h"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "h in hat, rougher, like ch in Scottish loch",
+        "example": {
+          "text": "和",
+          "romanization": "hé"
+        }
+      }
+    },
+    "j": {
+      "ipa": "t͡ɕ",
+      "place": "palatal",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "j"
+      },
+      "note": "Alveolo-palatal.",
+      "hint": {
+        "status": "proposed",
+        "en": "j in jeep, tongue behind the lower teeth, no puff",
+        "example": {
+          "text": "鸡",
+          "romanization": "jī"
+        }
+      }
+    },
+    "q": {
+      "ipa": "t͡ɕʰ",
+      "place": "palatal",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "q"
+      },
+      "note": "Alveolo-palatal.",
+      "hint": {
+        "status": "proposed",
+        "en": "ch in cheap, tongue behind the lower teeth, with a puff",
+        "example": {
+          "text": "七",
+          "romanization": "qī"
+        }
+      }
+    },
+    "x": {
+      "ipa": "ɕ",
+      "place": "palatal",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "x"
+      },
+      "note": "Alveolo-palatal.",
+      "hint": {
+        "status": "proposed",
+        "en": "sh in sheep, tongue behind the lower teeth",
+        "example": {
+          "text": "西",
+          "romanization": "xī"
+        }
+      }
+    },
+    "zh": {
+      "ipa": "ʈ͡ʂ",
+      "place": "retroflex",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "zh"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "j in jar, tongue tip curled back, no puff",
+        "example": {
+          "text": "知",
+          "romanization": "zhī"
+        }
+      }
+    },
+    "ch": {
+      "ipa": "ʈ͡ʂʰ",
+      "place": "retroflex",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "ch"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ch in char, tongue tip curled back, with a puff",
+        "example": {
+          "text": "吃",
+          "romanization": "chī"
+        }
+      }
+    },
+    "sh": {
+      "ipa": "ʂ",
+      "place": "retroflex",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "sh"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "sh in shirt, tongue tip curled back",
+        "example": {
+          "text": "是",
+          "romanization": "shì"
+        }
+      }
+    },
+    "r": {
+      "ipa": "ɻ",
+      "place": "retroflex",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "r"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "r in red, with a little of the s in measure",
+        "example": {
+          "text": "人",
+          "romanization": "rén"
+        }
+      }
+    },
+    "z": {
+      "ipa": "t͡s",
+      "place": "alveolar",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "z"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ds in kids: no puff",
+        "example": {
+          "text": "字",
+          "romanization": "zì"
+        }
+      }
+    },
+    "c": {
+      "ipa": "t͡sʰ",
+      "place": "alveolar",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": true,
+      "display": {
+        "Latn": "c"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ts in cats, with a puff",
+        "example": {
+          "text": "词",
+          "romanization": "cí"
+        }
+      }
+    },
+    "s": {
+      "ipa": "s",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "s"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "s in see",
+        "example": {
+          "text": "四",
+          "romanization": "sì"
+        }
+      }
+    },
+    "y": {
+      "ipa": "j",
+      "place": "palatal",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "y"
+      },
+      "note": "Glide: the medial i of ia, ie, iao, iu, ian, iang, iong.",
+      "hint": {
+        "status": "proposed",
+        "en": "y in yes",
+        "example": {
+          "text": "牙",
+          "romanization": "yá"
+        }
+      }
+    },
+    "w": {
+      "ipa": "w",
+      "place": "labiovelar",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "w"
+      },
+      "note": "Glide: the medial u of ua, uo, uai, ui, uan, un, uang.",
+      "hint": {
+        "status": "proposed",
+        "en": "w in we",
+        "example": {
+          "text": "我",
+          "romanization": "wǒ"
+        }
+      }
+    },
+    "yu": {
+      "ipa": "ɥ",
+      "place": "palatal",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "yu"
+      },
+      "note": "Glide: the medial ü of üe, üan. Lips rounded.",
+      "hint": {
+        "status": "proposed",
+        "en": "y in yes with rounded lips",
+        "example": {
+          "text": "月",
+          "romanization": "yuè"
+        }
+      }
+    }
+  },
+  "codas": {
+    "i": {
+      "ipa": "i̯",
+      "place": "palatal",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "i"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "y at the end of say",
+        "example": {
+          "text": "爱",
+          "romanization": "ài"
+        }
+      }
+    },
+    "u": {
+      "ipa": "u̯",
+      "place": "labiovelar",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "u"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "w at the end of now",
+        "example": {
+          "text": "好",
+          "romanization": "hǎo"
+        }
+      }
+    },
+    "n": {
+      "ipa": "n",
+      "place": "alveolar",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "n"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "n in sun",
+        "example": {
+          "text": "安",
+          "romanization": "ān"
+        }
+      }
+    },
+    "ng": {
+      "ipa": "ŋ",
+      "place": "velar",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "ng"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ng in sing",
+        "example": {
+          "text": "忙",
+          "romanization": "máng"
+        }
+      }
+    },
+    "r": {
+      "ipa": "ɻ",
+      "place": "retroflex",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "r"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "r in American car",
+        "example": {
+          "text": "二",
+          "romanization": "èr"
+        }
+      }
+    }
+  },
+  "vowels": {
+    "a": {
+      "ipa": "a",
+      "height": "open",
+      "backness": "central",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "a"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "a in father",
+        "example": {
+          "text": "妈",
+          "romanization": "mā"
+        }
+      }
+    },
+    "o": {
+      "ipa": "o",
+      "height": "close-mid",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "o"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "aw in law, lips rounded",
+        "example": {
+          "text": "我",
+          "romanization": "wǒ"
+        }
+      }
+    },
+    "e": {
+      "ipa": "ɤ",
+      "height": "close-mid",
+      "backness": "back",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "e"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "u in cup, further back; a in about before n and ng",
+        "example": {
+          "text": "和",
+          "romanization": "hé"
+        }
+      }
+    },
+    "ê": {
+      "ipa": "ɛ",
+      "height": "open-mid",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "ê"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "e in yes",
+        "example": {
+          "text": "月",
+          "romanization": "yuè"
+        }
+      }
+    },
+    "i": {
+      "ipa": "i",
+      "height": "close",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "i"
+      },
+      "variants": [
+        {
+          "ipa": "ɹ̩",
+          "context": "after z, c, s",
+          "example": "sì 四"
+        },
+        {
+          "ipa": "ɻ̩",
+          "context": "after zh, ch, sh, r",
+          "example": "shì 是"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "ee in see; a buzzed r or z sound after zh, ch, sh, r, z, c, s",
+        "example": {
+          "text": "你",
+          "romanization": "nǐ"
+        }
+      }
+    },
+    "u": {
+      "ipa": "u",
+      "height": "close",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "u"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "oo in too",
+        "example": {
+          "text": "路",
+          "romanization": "lù"
+        }
+      }
+    },
+    "ü": {
+      "ipa": "y",
+      "height": "close",
+      "backness": "front",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "ü"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ee in see with rounded lips",
+        "example": {
+          "text": "女",
+          "romanization": "nǚ"
+        }
+      }
+    }
+  },
+  "finals": {
+    "a": {
+      "nucleus": "a",
+      "coda": null,
+      "ipa": "a"
+    },
+    "o": {
+      "nucleus": "o",
+      "coda": null,
+      "ipa": "o",
+      "note": "After b, p, m, f a short w-glide is heard; it is not stored."
+    },
+    "e": {
+      "nucleus": "e",
+      "coda": null,
+      "ipa": "ɤ"
+    },
+    "ê": {
+      "nucleus": "ê",
+      "coda": null,
+      "ipa": "ɛ",
+      "note": "In pinyin ie and üe (y + ê, yu + ê)."
+    },
+    "i": {
+      "nucleus": "i",
+      "coda": null,
+      "ipa": "i"
+    },
+    "u": {
+      "nucleus": "u",
+      "coda": null,
+      "ipa": "u"
+    },
+    "ü": {
+      "nucleus": "ü",
+      "coda": null,
+      "ipa": "y"
+    },
+    "ai": {
+      "nucleus": "a",
+      "coda": "i",
+      "ipa": "ai̯"
+    },
+    "ei": {
+      "nucleus": "e",
+      "coda": "i",
+      "ipa": "ei̯"
+    },
+    "au": {
+      "nucleus": "a",
+      "coda": "u",
+      "ipa": "au̯",
+      "note": "Spelled ao in pinyin."
+    },
+    "ou": {
+      "nucleus": "o",
+      "coda": "u",
+      "ipa": "ou̯"
+    },
+    "an": {
+      "nucleus": "a",
+      "coda": "n",
+      "ipa": "an"
+    },
+    "en": {
+      "nucleus": "e",
+      "coda": "n",
+      "ipa": "ən"
+    },
+    "ên": {
+      "nucleus": "ê",
+      "coda": "n",
+      "ipa": "ɛn",
+      "note": "The rime of pinyin ian and üan (y + ên, yu + ên)."
+    },
+    "in": {
+      "nucleus": "i",
+      "coda": "n",
+      "ipa": "in"
+    },
+    "ün": {
+      "nucleus": "ü",
+      "coda": "n",
+      "ipa": "yn"
+    },
+    "ang": {
+      "nucleus": "a",
+      "coda": "ng",
+      "ipa": "aŋ"
+    },
+    "eng": {
+      "nucleus": "e",
+      "coda": "ng",
+      "ipa": "əŋ"
+    },
+    "ing": {
+      "nucleus": "i",
+      "coda": "ng",
+      "ipa": "iŋ"
+    },
+    "ong": {
+      "nucleus": "o",
+      "coda": "ng",
+      "ipa": "ʊŋ"
+    },
+    "er": {
+      "nucleus": "e",
+      "coda": "r",
+      "ipa": "ɚ",
+      "note": "The syllable er. The -r suffix on other finals (huar) is not listed yet."
+    }
+  },
+  "tones": {
+    "1": {
+      "chao": "55",
+      "name": "high level",
+      "hint": {
+        "status": "proposed",
+        "en": "high and steady",
+        "example": {
+          "text": "妈",
+          "romanization": "mā"
+        }
+      }
+    },
+    "2": {
+      "chao": "35",
+      "name": "rising",
+      "hint": {
+        "status": "proposed",
+        "en": "rising, as in asking \"what?\"",
+        "example": {
+          "text": "麻",
+          "romanization": "má"
+        }
+      }
+    },
+    "3": {
+      "chao": "214",
+      "chaoAlt": "21",
+      "name": "low dipping",
+      "hint": {
+        "status": "proposed",
+        "en": "low, dipping",
+        "example": {
+          "text": "马",
+          "romanization": "mǎ"
+        }
+      }
+    },
+    "4": {
+      "chao": "51",
+      "name": "falling",
+      "hint": {
+        "status": "proposed",
+        "en": "falling sharply",
+        "example": {
+          "text": "骂",
+          "romanization": "mà"
+        }
+      }
+    },
+    "5": {
+      "chao": "3",
+      "name": "neutral",
+      "hint": {
+        "status": "proposed",
+        "en": "light and short",
+        "example": {
+          "text": "吗",
+          "romanization": "ma"
+        }
+      }
+    }
+  },
+  "toneNotes": "Tone 3 is 21 before another syllable (chaoAlt) and 214 only at the end of a phrase. The neutral tone takes its pitch from the tone before it. Store the dictionary tone, not the changed one. Tone is a label only."
+}

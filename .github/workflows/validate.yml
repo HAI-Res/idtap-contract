@@ -27,6 +27,9 @@ jobs:
       - name: Run conformance self-check
         run: python3 conformance/validate_fixtures.py
 
+      - name: Phones to syllables self-test
+        run: python3 tools/phones_to_syllables.py
+
       # Schema sanity: every schema parses and compiles under Draft 2020-12.
       - name: Compile schemas
         run: |

@@ -11,7 +11,7 @@
   },
   "properties": {
     "pitch": { "description": "Pitch framework id: 'raga' (the piece's Raga), later e.g. 'mode-12tet', 'maqam'.", "type": "string" },
-    "phonology": { "description": "Phoneme pack id (packs/<id>.json): 'hindi-urdu', 'jyutping', 'kurmanji'.", "type": "string" },
+    "phonology": { "description": "Phoneme pack id (packs/<id>.json): 'hindi-urdu', 'jyutping', 'kurmanji', 'english', 'mandarin'.", "type": "string" },
     "rhythm": { "description": "Rhythm framework id: 'tala' (Meter hierarchy), later e.g. 'banshi', 'usul'.", "type": "string" },
     "display": { "description": "Display conventions, most specific first: e.g. ['sargam', 'Deva'], ['jyutping', 'Hant'], ['kurmanji-latin'].", "type": "array", "items": { "type": "string" } }
   }

@@ -387,6 +387,15 @@ def fx_invariants():
          [], "Onset stored decomposed (k + U+0331). Pack keys are NFC and lookups NFC-normalize the stored key, so it resolves to the pack's precomposed key; the stored bytes are never rewritten.")
     case("jyutping-syllabic-ng-ok", piece([[phrase("p", [bare("v1")], [syl("v1", None, coda="ng", lyric=None, tone="5")])]], system=jy),
          [], "ng5 (五): a syllabic nasal, allowed by jyutping.")
+    en, zh = {"phonology": "english"}, {"phonology": "mandarin"}
+    case("english-clusters-ok", piece([[phrase("p", [bare("v1")], [syl("v1", "EH", onset=["S", "T", "R"], coda=["NG", "K", "TH", "S"])])]], system=en),
+         [], "strengths: English allows clusters on both sides of the vowel.")
+    case("english-no-tone", piece([[phrase("p", [bare("v1")], [syl("v1", "IY", onset="S", tone="1")])]], system=en),
+         ["tone-not-allowed"], "English has no tones; stress is not stored either.")
+    case("mandarin-glide-in-onset-ok", piece([[phrase("p", [bare("v1")], [syl("v1", "a", onset=["x", "y"], coda="ng", tone="3")])]], system=zh),
+         [], "xiang3 (想): the medial i is the glide y at the end of the onset, so the nucleus is the held vowel a.")
+    case("mandarin-medial-in-nucleus", piece([[phrase("p", [bare("v1")], [syl("v1", "ia", onset="x", coda="ng", tone="3")])]], system=zh),
+         ["final-unknown", "key-unknown", "key-unknown"], "The pinyin spelling 'iang' split as ia + ng: ia is not a nucleus (reported for the nucleus and for lyric.vowel).")
     emit("syllable", {
         "name": "invariants",
         "scenario": "validation",
@@ -469,6 +478,19 @@ def fx_systems():
          "Cantonese: only phonology has semantics in 0.3.0; 'mode-12tet' is an extensible id kept verbatim. Missing rhythm defaults to tala.", ["siː"]),
         ("system-kurmanji", {"phonology": "kurmanji", "pitch": "maqam", "rhythm": "usul", "display": ["kurmanji-latin"], "x-notes": "Dengbêj"},
          her_waye(), "Kurmanji, Dengbêj Gazîn 'Her wayê wayê wayê' (first three syllables: her wa yê, with a melisma on her). An unknown component ('x-notes') is kept verbatim.", ["hæɾ", "wɑ", "je"]),
+        ("system-english", {"phonology": "english", "display": ["english"]},
+         [[phrase("ph-e", [bare("e1"), bare("e2"), bare("e3")], [
+             syl("e1", "AA", onset="HH", coda=["R", "T"], orthography="heart", wordStart=True),
+             syl("e2", "IY", onset="B", coda=["T", "S"], orthography="beats", wordStart=True),
+             syl("e3", "AE", onset="F", coda=["S", "T"], orthography="fast", wordStart=True)])]],
+         "English: ARPAbet keys, clusters as arrays, spelling in orthography.", ["hɑɹt", "bits", "fæst"]),
+        ("system-mandarin", {"phonology": "mandarin", "display": ["pinyin", "Hans"]},
+         [[phrase("ph-m", [bare("m1"), bare("m2"), bare("m3"), bare("m4")], [
+             syl("m1", "ê", onset=["t", "y"], coda="n", tone="1", orthography="天", romanization="tian1", wordStart=True),
+             syl("m2", "o", onset="w", tone="3", orthography="我", romanization="wo3", wordStart=True),
+             syl("m3", "a", onset=["x", "y"], coda="ng", tone="3", orthography="想", romanization="xiang3", wordStart=True),
+             syl("m4", "i", tone="1", orthography="一", romanization="yi1", wordStart=True)])]],
+         "Mandarin: medial glides are the last onset key (tian = t+y, ê, n); yi has no onset, because its y is spelling only.", ["tʰjɛn", "wo", "ɕjaŋ", "i"]),
     ]
     for name, system, tracks, desc, ipa in rows:
         pc = piece(tracks, system=system, title=name)

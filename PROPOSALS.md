@@ -673,6 +673,8 @@ Hindi/Urdu, Jyutping and Kurmanji packs are built together. Status: **drafted on
 | `hindi-urdu` | complete | 33 consonants, 10 vowels + `_`; `legacy` blocks = today's tables exactly; `legacyTables` verbatim | Urdu (Arab) consonant forms unreviewed; three table bugs fixed in display (DIVERGENCES PACK-1) |
 | `jyutping` | draft, Yingyao Yu to review | 19 onsets, 8 codas, 9 nuclei, 59 finals with IPA, 6 tones stored; the nine-tone count derived (`toneSystems.nine`: checked 1, 3, 6 → 7, 8, 9; Jon, 2026-11-13) | Yingyao counts 60 finals, the sources give 59 (candidates: bare eo, en, um, up); tones 2 and 5 are 25/23 in her list and 35/13 on jyutping.org (both kept) |
 | `kurmanji` | draft, Seba Kayan to review | 31 consonants incl. p̱ ṯ ḵ ç̱ (U+0331), ḥ, ʿ, flap r vs trill rr, x vs x̱; 8 vowels with context variants | [ɯ] glide after w; velar vs uvular x/x̱; [ɯɛ] after g, k; no Arabic-script forms |
+| `english` | draft (0.3.2), to be reviewed | 24 consonants, 15 vowels, CMUdict ARPAbet keys without stress; clusters both sides | stress is not stored; syllabic l, m, n written AH + consonant |
+| `mandarin` | draft (0.3.2), Mandarin speaker to review | 24 onset keys (21 initials + glides y w yu), 5 codas, 7 nuclei, 21 finals with IPA, tones 1-5 | medials as onset glides; erhua finals not listed |
 
 Validator checks: every pack against the schema; every hindi-urdu legacy key heals to
 a pack key and its `legacy` block equals `tables[indexOf(key)]`; no other pack carries
@@ -689,3 +691,15 @@ a `legacy` block or sets `legacyExact`; finals are consistent with nuclei and co
 - **Pack keys are NFC.** Kurmanji ḵ and ṯ are the precomposed U+1E35 and U+1E6F. p̱, ç̱ and x̱
   have no precomposed form and keep U+0331. Every key lookup NFC-normalizes the stored or typed
   key; a stored key is never rewritten (`invariants` kurmanji-decomposed-key-ok).
+
+### English and Mandarin (0.3.2, 2026-12-26)
+- **No schema change.** Both packs use fields the format already has.
+- **Mandarin medials go in the onset.** The format has onset, nucleus and coda, and no slot for the
+  i, u or ü in xiang, guan, yue. The pack writes it as a glide (`y`, `w`, `yu`) at the end of the
+  onset: xiang = [x, y] + a + ng. The nucleus is then the vowel a singer holds. The alternative,
+  nuclei such as `ia` and `ua`, needs about ten more nuclei that are not single vowels. Changing
+  this after pieces are stored would need a migration, so it should be settled before release.
+- **English words** are split by `tools/phones_to_syllables.py`: one syllable per vowel, and between
+  vowels the longest legal word onset goes to the later syllable. This is a tool, not a wire rule.
+- Clients bundle packs, so each needs the two files and the version constant (idtap-swift also has
+  per-tradition code) before it can open an English or Mandarin piece.

@@ -20,6 +20,16 @@
       "name": "system-kurmanji",
       "scenario": "stripped",
       "description": "Kurmanji, Dengbêj Gazîn 'Her wayê wayê wayê' (first three syllables: her wa yê, with a melisma on her). An unknown component ('x-notes') is kept verbatim."
+    },
+    {
+      "name": "system-english",
+      "scenario": "stripped",
+      "description": "English: ARPAbet keys, clusters as arrays, spelling in orthography."
+    },
+    {
+      "name": "system-mandarin",
+      "scenario": "stripped",
+      "description": "Mandarin: medial glides are the last onset key (tian = t+y, ê, n); yi has no onset, because its y is spelling only."
     }
   ]
 }

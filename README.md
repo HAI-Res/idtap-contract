@@ -44,12 +44,14 @@ fixtures/<entity>/       golden fixtures: input json + context + expected values
     index.json
     stripped-*.json      canonical (stripped) form, context threaded separately
     legacy-embedded-*.json   legacy form, ratios/fundamental embedded in the json
-packs/                   phoneme packs as data (PROP-9): hindi-urdu, jyutping, kurmanji
+packs/                   phoneme packs as data (PROP-9): hindi-urdu, jyutping, kurmanji,
+                         english, mandarin
 conformance/             reference runner + how each repo wires up its own tests
   validate_fixtures.py   self-check that fixtures are internally consistent
   syllables.py           PROP-7/8/9 reference rules: heal, projection, re-homing,
                          invariants, write guard (plain functions over the JSON)
-tools/                   fixture and pack generators
+tools/                   fixture and pack generators; phones_to_syllables.py (English and
+                         Mandarin phone labels to pack keys)
 ```
 
 ## The stripped format (what PR #887 removed)
@@ -94,7 +96,7 @@ reference loop and this repo's own self-check.
 
 ## Versioning
 
-The contract is versioned (`version` in `contract.json`, currently **0.3.1**;
+The contract is versioned (`version` in `contract.json`, currently **0.3.2**;
 `versionPolicy` there carries the changelog). Serialized documents carry no
 version field, so the assertion lives in each client's **conformance suite**, not
 in the loader:

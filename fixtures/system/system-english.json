@@ -1,0 +1,224 @@
+{
+  "name": "system-english",
+  "scenario": "stripped",
+  "description": "English: ARPAbet keys, clusters as arrays, spelling in orthography.",
+  "pieceJson": {
+    "raga": {
+      "name": "Yaman",
+      "fundamental": 246.0,
+      "ratios": [
+        1,
+        1.122462048309373,
+        1.2599210498948732,
+        1.4142135623730951,
+        1.4983070768766815,
+        1.681792830507429,
+        1.8877486253633868
+      ],
+      "tuning": {
+        "sa": 1,
+        "re": {
+          "lowered": 1.0594630943592953,
+          "raised": 1.122462048309373
+        },
+        "ga": {
+          "lowered": 1.189207115002721,
+          "raised": 1.2599210498948732
+        },
+        "ma": {
+          "lowered": 1.3348398541700344,
+          "raised": 1.4142135623730951
+        },
+        "pa": 1.4983070768766815,
+        "dha": {
+          "lowered": 1.5874010519681994,
+          "raised": 1.681792830507429
+        },
+        "ni": {
+          "lowered": 1.7817974362806785,
+          "raised": 1.8877486253633868
+        }
+      }
+    },
+    "phraseGrid": [
+      [
+        {
+          "durTot": 1.5,
+          "durArray": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "chikaris": {},
+          "startTime": 0.0,
+          "trajectoryGrid": [
+            [
+              {
+                "id": 0,
+                "pitches": [
+                  {
+                    "swara": 0,
+                    "raised": true,
+                    "oct": 0,
+                    "logOffset": 0.0
+                  }
+                ],
+                "durTot": 0.5,
+                "durArray": [
+                  1.0
+                ],
+                "slope": 2.0,
+                "articulations": {},
+                "num": 0,
+                "uniqueId": "e1"
+              },
+              {
+                "id": 0,
+                "pitches": [
+                  {
+                    "swara": 0,
+                    "raised": true,
+                    "oct": 0,
+                    "logOffset": 0.0
+                  }
+                ],
+                "durTot": 0.5,
+                "durArray": [
+                  1.0
+                ],
+                "slope": 2.0,
+                "articulations": {},
+                "num": 0,
+                "uniqueId": "e2"
+              },
+              {
+                "id": 0,
+                "pitches": [
+                  {
+                    "swara": 0,
+                    "raised": true,
+                    "oct": 0,
+                    "logOffset": 0.0
+                  }
+                ],
+                "durTot": 0.5,
+                "durArray": [
+                  1.0
+                ],
+                "slope": 2.0,
+                "articulations": {},
+                "num": 0,
+                "uniqueId": "e3"
+              }
+            ]
+          ],
+          "instrumentation": [
+            "Vocal (F)"
+          ],
+          "groupsGrid": [
+            []
+          ],
+          "categorizationGrid": [],
+          "uniqueId": "ph-e",
+          "adHocCategorizationGrid": [],
+          "isSectionStart": false,
+          "syllables": [
+            {
+              "anchor": {
+                "traj": "e1",
+                "t": 0
+              },
+              "onset": "HH",
+              "nucleus": "AA",
+              "coda": [
+                "R",
+                "T"
+              ],
+              "orthography": "heart",
+              "wordStart": true,
+              "lyric": {
+                "vowel": "AA",
+                "source": "pack"
+              }
+            },
+            {
+              "anchor": {
+                "traj": "e2",
+                "t": 0
+              },
+              "onset": "B",
+              "nucleus": "IY",
+              "coda": [
+                "T",
+                "S"
+              ],
+              "orthography": "beats",
+              "wordStart": true,
+              "lyric": {
+                "vowel": "IY",
+                "source": "pack"
+              }
+            },
+            {
+              "anchor": {
+                "traj": "e3",
+                "t": 0
+              },
+              "onset": "F",
+              "nucleus": "AE",
+              "coda": [
+                "S",
+                "T"
+              ],
+              "orthography": "fast",
+              "wordStart": true,
+              "lyric": {
+                "vowel": "AE",
+                "source": "pack"
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "instrumentation": [
+      "Vocal (F)"
+    ],
+    "durTot": 1.5,
+    "durArrayGrid": [
+      [
+        1.0
+      ]
+    ],
+    "sectionCatGrid": [
+      []
+    ],
+    "meters": [],
+    "title": "system-english",
+    "_id": "fixture000000000000000000",
+    "system": {
+      "phonology": "english",
+      "display": [
+        "english"
+      ]
+    }
+  },
+  "expected": {
+    "resolved": {
+      "pitch": "raga",
+      "phonology": "english",
+      "rhythm": "tala",
+      "display": [
+        "english"
+      ]
+    },
+    "pack": "english",
+    "syllableUi": true,
+    "violations": [],
+    "derivedIpa": [
+      "hɑɹt",
+      "bits",
+      "fæst"
+    ]
+  }
+}

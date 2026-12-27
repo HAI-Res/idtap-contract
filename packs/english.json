@@ -1,0 +1,636 @@
+{
+  "id": "english",
+  "name": "English (General American)",
+  "packVersion": "0.1.0",
+  "status": "draft: pending review",
+  "keyScheme": "The 39 ARPAbet symbols of the CMU Pronouncing Dictionary, upper case, without the stress digit.",
+  "scripts": [
+    "Latn"
+  ],
+  "sources": [
+    "CMU Pronouncing Dictionary phoneme set (39 symbols); also the label set of GTSinger's English recordings",
+    "https://en.wikipedia.org/wiki/ARPABET (ARPAbet to IPA), read 2026-12-26"
+  ],
+  "notes": [
+    "Syllable = onset (zero or more consonants) + vowel + coda (zero or more consonants). Clusters are arrays of keys on the syllable: 'strengths' is [S T R] EH [NG K TH S].",
+    "Stress is not stored: PROP-8 has no stress field. AH and ER cover both the stressed vowel and schwa, as in CMUdict.",
+    "ER is always a nucleus. R after another vowel is a coda (AA + R in 'heart').",
+    "The spelling goes in `orthography`; tools/phones_to_syllables.py splits a word's phones into syllables.",
+    "No `legacy` blocks: a non-Hindi piece projects nothing into the pre-0.3.0 per-trajectory fields."
+  ],
+  "unverified": [
+    "vowels.AO / AA: many American speakers merge them; the pack keeps CMUdict's distinction",
+    "Syllabic L, M, N ('little', 'button') are written AH + consonant, as in CMUdict; whether singers need a syllabic consonant is open"
+  ],
+  "flags": {
+    "syllabicNasals": false,
+    "onsetClusters": true,
+    "codaClusters": true,
+    "tones": false,
+    "nucleusOptional": false,
+    "legacyExact": false
+  },
+  "consonants": {
+    "P": {
+      "ipa": "p",
+      "place": "labial",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "P"
+      },
+      "variants": [
+        {
+          "ipa": "pʰ",
+          "context": "at the start of a stressed syllable, not after S"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "p in pin"
+      }
+    },
+    "B": {
+      "ipa": "b",
+      "place": "labial",
+      "manner": "stop",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "B"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "b in bat"
+      }
+    },
+    "T": {
+      "ipa": "t",
+      "place": "alveolar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "T"
+      },
+      "variants": [
+        {
+          "ipa": "tʰ",
+          "context": "at the start of a stressed syllable, not after S"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "t in top"
+      }
+    },
+    "D": {
+      "ipa": "d",
+      "place": "alveolar",
+      "manner": "stop",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "D"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "d in dog"
+      }
+    },
+    "K": {
+      "ipa": "k",
+      "place": "velar",
+      "manner": "stop",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "K"
+      },
+      "variants": [
+        {
+          "ipa": "kʰ",
+          "context": "at the start of a stressed syllable, not after S"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "k in kin"
+      }
+    },
+    "G": {
+      "ipa": "g",
+      "place": "velar",
+      "manner": "stop",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "G"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "g in go"
+      }
+    },
+    "CH": {
+      "ipa": "t͡ʃ",
+      "place": "postalveolar",
+      "manner": "affricate",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "CH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ch in church"
+      }
+    },
+    "JH": {
+      "ipa": "d͡ʒ",
+      "place": "postalveolar",
+      "manner": "affricate",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "JH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "j in jam"
+      }
+    },
+    "F": {
+      "ipa": "f",
+      "place": "labiodental",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "F"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "f in fan"
+      }
+    },
+    "V": {
+      "ipa": "v",
+      "place": "labiodental",
+      "manner": "fricative",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "V"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "v in van"
+      }
+    },
+    "TH": {
+      "ipa": "θ",
+      "place": "dental",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "TH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "th in thin"
+      }
+    },
+    "DH": {
+      "ipa": "ð",
+      "place": "dental",
+      "manner": "fricative",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "DH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "th in this"
+      }
+    },
+    "S": {
+      "ipa": "s",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "S"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "s in see"
+      }
+    },
+    "Z": {
+      "ipa": "z",
+      "place": "alveolar",
+      "manner": "fricative",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "Z"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "z in zoo"
+      }
+    },
+    "SH": {
+      "ipa": "ʃ",
+      "place": "postalveolar",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "SH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "sh in she"
+      }
+    },
+    "ZH": {
+      "ipa": "ʒ",
+      "place": "postalveolar",
+      "manner": "fricative",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "ZH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "s in measure"
+      }
+    },
+    "HH": {
+      "ipa": "h",
+      "place": "glottal",
+      "manner": "fricative",
+      "voiced": false,
+      "aspirated": false,
+      "display": {
+        "Latn": "HH"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "h in hat"
+      }
+    },
+    "M": {
+      "ipa": "m",
+      "place": "labial",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "M"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "m in man"
+      }
+    },
+    "N": {
+      "ipa": "n",
+      "place": "alveolar",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "N"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "n in no"
+      }
+    },
+    "NG": {
+      "ipa": "ŋ",
+      "place": "velar",
+      "manner": "nasal",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "NG"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "ng in sing"
+      }
+    },
+    "L": {
+      "ipa": "l",
+      "place": "alveolar",
+      "manner": "lateral",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "L"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "l in let"
+      }
+    },
+    "R": {
+      "ipa": "ɹ",
+      "place": "alveolar",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "R"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "r in red"
+      }
+    },
+    "W": {
+      "ipa": "w",
+      "place": "labiovelar",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "W"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "w in we"
+      }
+    },
+    "Y": {
+      "ipa": "j",
+      "place": "palatal",
+      "manner": "approximant",
+      "voiced": true,
+      "aspirated": false,
+      "display": {
+        "Latn": "Y"
+      },
+      "hint": {
+        "status": "proposed",
+        "en": "y in yes"
+      }
+    }
+  },
+  "codas": "consonants",
+  "vowels": {
+    "IY": {
+      "ipa": "i",
+      "height": "close",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "IY"
+      },
+      "example": "see",
+      "hint": {
+        "status": "proposed",
+        "en": "ee in see"
+      }
+    },
+    "IH": {
+      "ipa": "ɪ",
+      "height": "near-close",
+      "backness": "front",
+      "rounded": false,
+      "length": "short",
+      "display": {
+        "Latn": "IH"
+      },
+      "example": "sit",
+      "hint": {
+        "status": "proposed",
+        "en": "i in sit"
+      }
+    },
+    "EY": {
+      "ipa": "eɪ",
+      "height": "close-mid",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "EY"
+      },
+      "example": "say",
+      "note": "Diphthong: the axes give its start; it ends near [ɪ].",
+      "hint": {
+        "status": "proposed",
+        "en": "ay in say"
+      }
+    },
+    "EH": {
+      "ipa": "ɛ",
+      "height": "open-mid",
+      "backness": "front",
+      "rounded": false,
+      "length": "short",
+      "display": {
+        "Latn": "EH"
+      },
+      "example": "bed",
+      "hint": {
+        "status": "proposed",
+        "en": "e in bed"
+      }
+    },
+    "AE": {
+      "ipa": "æ",
+      "height": "near-open",
+      "backness": "front",
+      "rounded": false,
+      "length": "short",
+      "display": {
+        "Latn": "AE"
+      },
+      "example": "cat",
+      "hint": {
+        "status": "proposed",
+        "en": "a in cat"
+      }
+    },
+    "AA": {
+      "ipa": "ɑ",
+      "height": "open",
+      "backness": "back",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "AA"
+      },
+      "example": "father",
+      "hint": {
+        "status": "proposed",
+        "en": "a in father"
+      }
+    },
+    "AO": {
+      "ipa": "ɔ",
+      "height": "open-mid",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "AO"
+      },
+      "example": "law",
+      "hint": {
+        "status": "proposed",
+        "en": "aw in law"
+      }
+    },
+    "OW": {
+      "ipa": "oʊ",
+      "height": "close-mid",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "OW"
+      },
+      "example": "go",
+      "note": "Diphthong: the axes give its start; it ends near [ʊ].",
+      "hint": {
+        "status": "proposed",
+        "en": "o in go"
+      }
+    },
+    "UH": {
+      "ipa": "ʊ",
+      "height": "near-close",
+      "backness": "back",
+      "rounded": true,
+      "length": "short",
+      "display": {
+        "Latn": "UH"
+      },
+      "example": "book",
+      "hint": {
+        "status": "proposed",
+        "en": "oo in book"
+      }
+    },
+    "UW": {
+      "ipa": "u",
+      "height": "close",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "UW"
+      },
+      "example": "too",
+      "hint": {
+        "status": "proposed",
+        "en": "oo in too"
+      }
+    },
+    "AH": {
+      "ipa": "ʌ",
+      "height": "open-mid",
+      "backness": "back",
+      "rounded": false,
+      "length": "short",
+      "display": {
+        "Latn": "AH"
+      },
+      "example": "cup",
+      "variants": [
+        {
+          "ipa": "ə",
+          "context": "unstressed (CMUdict AH0)",
+          "example": "about"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "u in cup, a in about"
+      }
+    },
+    "ER": {
+      "ipa": "ɝ",
+      "height": "open-mid",
+      "backness": "central",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "ER"
+      },
+      "example": "bird",
+      "variants": [
+        {
+          "ipa": "ɚ",
+          "context": "unstressed (CMUdict ER0)",
+          "example": "letter"
+        }
+      ],
+      "hint": {
+        "status": "proposed",
+        "en": "ir in bird, er in letter"
+      }
+    },
+    "AY": {
+      "ipa": "aɪ",
+      "height": "open",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "AY"
+      },
+      "example": "my",
+      "note": "Diphthong: the axes give its start; it ends near [ɪ].",
+      "hint": {
+        "status": "proposed",
+        "en": "y in my"
+      }
+    },
+    "AW": {
+      "ipa": "aʊ",
+      "height": "open",
+      "backness": "front",
+      "rounded": false,
+      "length": "long",
+      "display": {
+        "Latn": "AW"
+      },
+      "example": "now",
+      "note": "Diphthong: the axes give its start; it ends near [ʊ].",
+      "hint": {
+        "status": "proposed",
+        "en": "ow in now"
+      }
+    },
+    "OY": {
+      "ipa": "ɔɪ",
+      "height": "open-mid",
+      "backness": "back",
+      "rounded": true,
+      "length": "long",
+      "display": {
+        "Latn": "OY"
+      },
+      "example": "boy",
+      "note": "Diphthong: the axes give its start; it ends near [ɪ].",
+      "hint": {
+        "status": "proposed",
+        "en": "oy in boy"
+      }
+    }
+  }
+}
